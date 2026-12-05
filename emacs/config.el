@@ -1098,6 +1098,25 @@ Affected by `comment-start', `comment-padding' and `comment-end'."
                                          hex-format)
                                  answer)))))))
 
+(defun x8dcc/replace-dates-with-bracketed-iso (beg end)
+  "Convert dates in YYYY.MM.DD format to [YYYY-MM-DD] in the region.
+With no active region, operate on the whole buffer."
+  (interactive (if (use-region-p)
+                   (list (region-beginning) (region-end))
+                 (list (point-min) (point-max))))
+  (save-excursion
+    (save-restriction
+      (narrow-to-region beg end)
+      (goto-char (point-min))
+      (while (re-search-forward
+              (rx word-boundary
+                  (group (= 4 digit)) "."
+                  (group (= 2 digit)) "."
+                  (group (= 2 digit))
+                  word-boundary)
+              nil t)
+        (replace-match "[\\1-\\2-\\3]")))))
+
 (defmacro x8dcc/decl-org-emph-wrapper (wrapper-name emph-char)
   "Declare a `org-emphasize' wrapper with the specified WRAPPER-NAME.
 

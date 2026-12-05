@@ -2093,6 +2093,30 @@ Increment number at point in decimal and hexadecimal format. Credits: [[https://
                                  answer)))))))
 #+end_src
 
+Function for converting a date in =2026.12.30= format to =[2026-12-30]=, useful for
+Org-mode.
+
+#+begin_src emacs-lisp
+(defun x8dcc/replace-dates-with-bracketed-iso (beg end)
+  "Convert dates in YYYY.MM.DD format to [YYYY-MM-DD] in the region.
+With no active region, operate on the whole buffer."
+  (interactive (if (use-region-p)
+                   (list (region-beginning) (region-end))
+                 (list (point-min) (point-max))))
+  (save-excursion
+    (save-restriction
+      (narrow-to-region beg end)
+      (goto-char (point-min))
+      (while (re-search-forward
+              (rx word-boundary
+                  (group (= 4 digit)) "."
+                  (group (= 2 digit)) "."
+                  (group (= 2 digit))
+                  word-boundary)
+              nil t)
+        (replace-match "[\\1-\\2-\\3]")))))
+#+end_src
+
 Wrappers for text emphasis in org-mode, bound to =SPC m f ...=.
 
 #+begin_src emacs-lisp
