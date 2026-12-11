@@ -5405,8 +5405,9 @@ Simple wrapper for opening an org link in another window.
 
 #+begin_src emacs-lisp
 (defun x8dcc/org-open-at-point-other-window (&optional arg)
+  "Like `org-open-at-point', but open file links in another window."
   (interactive "P")
-  (let ((org-link-frame-setup (cons (cons 'file #'find-file)
+  (let ((org-link-frame-setup (cons (cons 'file #'find-file-other-window)
                                     org-link-frame-setup)))
     (org-open-at-point arg)))
 #+end_src

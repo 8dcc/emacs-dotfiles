@@ -3034,8 +3034,9 @@ original function as the first ORIG-FUNC argument. See `advice-add'."
   (call-interactively #'org-insert-link))
 
 (defun x8dcc/org-open-at-point-other-window (&optional arg)
+  "Like `org-open-at-point', but open file links in another window."
   (interactive "P")
-  (let ((org-link-frame-setup (cons (cons 'file #'find-file)
+  (let ((org-link-frame-setup (cons (cons 'file #'find-file-other-window)
                                     org-link-frame-setup)))
     (org-open-at-point arg)))
 
