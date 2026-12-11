@@ -2898,6 +2898,14 @@ default value of `smtpmail-smtp-user' is nil.")
 
 (setq org-highlight-latex-and-related '(latex entities))
 
+(define-derived-mode console-mode fundamental-mode "Console"
+  "Major mode for shell sessions. Lines not starting with $ are comments."
+  (setq-local font-lock-defaults
+              '((("^[ \t]*[^$ \t\n].*" . 'font-lock-comment-face)) t)))
+
+(with-eval-after-load 'org
+  (add-to-list 'org-src-lang-modes '("console" . console)))
+
 (defconst x8dcc/org-whitelisted-eval-langs '("lilypond" "gnuplot" "mermaid")
   "List of whitelisted languages for evaluating from Org buffers.
 

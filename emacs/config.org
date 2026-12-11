@@ -5150,6 +5150,18 @@ Show LaTeX entities and expressions in a different face.
 (setq org-highlight-latex-and-related '(latex entities))
 #+end_src
 
+Highlight console blocks like GitHub.
+
+#+begin_src emacs-lisp
+(define-derived-mode console-mode fundamental-mode "Console"
+  "Major mode for shell sessions. Lines not starting with $ are comments."
+  (setq-local font-lock-defaults
+              '((("^[ \t]*[^$ \t\n].*" . 'font-lock-comment-face)) t)))
+
+(with-eval-after-load 'org
+  (add-to-list 'org-src-lang-modes '("console" . console)))
+#+end_src
+
 *** Org export settings
 
 Allow whitelisting some languages for Org evaluation.
